@@ -86,7 +86,10 @@
      its geodes along the top are off the screen. This crown shows those
      top geodes at the very top of the PAGE instead. It scrolls away
      with the page like a normal picture, so nothing slides underneath
-     it, and its lower edge fades softly into the crystals at the sides.
+     it. Only the central geode is shown, fading softly at its edges, so
+     it sits over the dark middle of the page and never overlaps the
+     side crystals (which stay still). Overlapping them caused a faint
+     "ghosting" as the page began to scroll.
      The script gives it the same amethyst border picture. */
   .bg-crown{
     display: none;
@@ -98,15 +101,14 @@
       top: 0;
       left: 0;
       width: 100%;
-      aspect-ratio: 1024 / 330;
+      aspect-ratio: 1024 / 240;
       z-index: -1;
       pointer-events: none;
-      background-color: #000000;
       background-size: 100% auto;
       background-position: center top;
       background-repeat: no-repeat;
-      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-              mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 32% 100% at 50% 0%, #000 74%, transparent 100%);
+              mask-image: radial-gradient(ellipse 32% 100% at 50% 0%, #000 74%, transparent 100%);
     }
   }
 
